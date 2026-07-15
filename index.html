@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Love Game 💗</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e8,#fff7fb);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:cursive;
+}
+
+.box{
+background:white;
+width:380px;
+min-height:420px;
+padding:35px;
+border-radius:40px;
+text-align:center;
+box-shadow:0 0 35px #ffb6d9;
+}
+
+.bear{
+font-size:80px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-20px);}
+}
+
+.loading{
+font-size:30px;
+animation:glow 1s infinite;
+}
+
+@keyframes glow{
+50%{opacity:.5;}
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+font-size:18px;
+background:#ff69b4;
+color:white;
+margin:15px;
+cursor:pointer;
+}
+
+#no{
+position:relative;
+}
+
+.message{
+font-size:20px;
+color:#ff4f9a;
+}
+
+.flower{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{top:-50px;}
+to{top:100vh;}
+}
+
+.hidden{
+display:none;
+}
+
+.letter{
+animation:open 2s;
+}
+
+@keyframes open{
+from{
+opacity:0;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.heart{
+font-size:60px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+50%{transform:scale(1.3);}
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="box">
+
+<div id="loading" class="loading">
+🧸🌸 Loading Love...
+</div>
+
+
+<div id="game" class="hidden">
+
+<div class="bear">🧸💗</div>
+
+<h2 id="question"></h2>
+
+<button onclick="yes()">Yes 💕</button>
+<button id="no" onmouseover="moveNo()">No 😭</button>
+
+<p class="message" id="message"></p>
+
+</div>
+
+
+
+<div id="letter" class="hidden letter">
+
+<div class="heart">❤️</div>
+
+<h1>💌 My Love Letter</h1>
+
+<p>
+Dear My Favourite Person 💗<br><br>
+
+You are a beautiful part of my life.
+Your smile makes my days brighter.
+This little game was made just to bring a smile to your face.
+<br><br>
+
+Always stay happy and keep smiling 🌸✨
+<br><br>
+
+With endless love ❤️
+</p>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+let questions=[
+"Do you like this cute surprise? 🌸",
+"Do you like my little bear? 🧸",
+"Do I make you smile? 😊",
+"Do you think I am special? ✨",
+"Do you enjoy this love game? 💕",
+"Will you always support me? 💗",
+"Will you stay with me forever? ❤️"
+];
+
+
+let i=0;
+
+
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("game").classList.remove("hidden");
+showQuestion();
+},3000);
+
+
+
+function showQuestion(){
+document.getElementById("question").innerHTML=questions[i];
+}
+
+
+
+function yes(){
+
+let texts=[
+"Yayyy 🥰 You made me happy!",
+"Your answer is so cute 💗",
+"Smile please 😊🌸",
+"You are special ✨",
+"Love game level complete 🎮",
+"Best answer ever 💕",
+"My heart is happy ❤️"
+];
+
+document.getElementById("message").innerHTML=texts[i];
+
+i++;
+
+if(i<questions.length){
+setTimeout(showQuestion,800);
+}
+else{
+setTimeout(()=>{
+document.getElementById("game").style.display="none";
+document.getElementById("letter").classList.remove("hidden");
+},1000);
+}
+
+}
+
+
+
+function moveNo(){
+
+let btn=document.getElementById("no");
+
+btn.style.left=Math.random()*250+"px";
+btn.style.top=Math.random()*150+"px";
+
+document.getElementById("message").innerHTML=
+"No button is playing hide and seek 😭💗";
+
+}
+
+
+
+setInterval(()=>{
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML=["🌸","🌷","💗","✨","🌹"]
+[Math.floor(Math.random()*5)];
+
+flower.style.left=Math.random()*100+"%";
+flower.style.animationDuration=
+(5+Math.random()*5)+"s";
+
+document.body.appendChild(flower);
+
+
+setTimeout(()=>{
+flower.remove();
+},10000);
+
+
+},500);
+
+
+</script>
+
+</body>
+  </html>
